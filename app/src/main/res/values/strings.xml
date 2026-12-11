@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SaveClip</string>
+
+    <string name="tab_download">تنزيل</string>
+    <string name="tab_library">تنزيلاتي</string>
+    <string name="tab_status">حالات واتساب</string>
+
+    <string name="home_title">نزّل أي فيديو بسهولة</string>
+    <string name="home_sub">ألصق رابط الفيديو من يوتيوب أو فيسبوك أو لينكد إن أو غيرها</string>
+    <string name="hint_link">ألصق الرابط هنا</string>
+    <string name="paste">لصق</string>
+    <string name="clear">مسح</string>
+    <string name="analyze">تحليل الرابط</string>
+    <string name="analyzing">جارٍ التحليل…</string>
+    <string name="clipboard_found">وجدنا رابطًا في الحافظة</string>
+    <string name="use_it">استخدمه</string>
+    <string name="choose_quality">اختر الجودة</string>
+    <string name="q_best">أفضل جودة</string>
+    <string name="q_audio">صوت فقط (MP3)</string>
+    <string name="download">تنزيل</string>
+    <string name="started">بدأ التنزيل، تابعه من تبويب «تنزيلاتي»</string>
+    <string name="engine_loading">جارٍ تجهيز المحرّك لأول مرة، قد يستغرق دقيقة…</string>
+    <string name="engine_failed">تعذّر تجهيز المحرّك: %1$s</string>
+    <string name="engine_update">تحديث المحرّك</string>
+    <string name="engine_updated">تم تحديث المحرّك</string>
+    <string name="engine_uptodate">المحرّك محدّث بالفعل</string>
+    <string name="engine_update_failed">فشل التحديث، تحقق من الإنترنت</string>
+    <string name="legal_note">نزّل فقط المحتوى الذي تملكه أو المسموح لك بتنزيله، والتزم بشروط كل موقع.</string>
+
+    <string name="err_private">الفيديو خاص أو يتطلب تسجيل دخول، ولا يمكن تنزيله.</string>
+    <string name="err_unsupported">هذا الرابط غير مدعوم أو لا يحتوي على فيديو.</string>
+    <string name="err_network">تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="err_blocked">رفض الموقع الطلب مؤقتًا. جرّب «تحديث المحرّك» من القائمة ثم أعد المحاولة.</string>
+    <string name="err_unknown">تعذّر التحليل: %1$s</string>
+
+    <string name="status_queued">في الانتظار</string>
+    <string name="status_running">جارٍ التنزيل</string>
+    <string name="status_merging">جارٍ المعالجة</string>
+    <string name="status_done">اكتمل</string>
+    <string name="status_failed">فشل</string>
+    <string name="status_canceled">أُلغي</string>
+    <string name="cancel">إلغاء</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="open">فتح</string>
+    <string name="share">مشاركة</string>
+    <string name="delete">حذف من القائمة</string>
+    <string name="library_empty">لا توجد تنزيلات بعد</string>
+    <string name="cannot_open">لا يوجد تطبيق لفتح هذا الملف</string>
+
+    <string name="wa_intro">اسمح للتطبيق بقراءة مجلد حالات واتساب ثم احفظ ما يعجبك. تظهر الحالة هنا بعد مشاهدتها في واتساب.</string>
+    <string name="wa_howto">في الشاشة التالية اضغط «استخدام هذا المجلد» ثم «السماح».</string>
+    <string name="wa_connect_wa">ربط واتساب</string>
+    <string name="wa_connect_biz">ربط واتساب للأعمال</string>
+    <string name="wa_disconnect">فصل</string>
+    <string name="wa_refresh">تحديث</string>
+    <string name="wa_empty">لا توجد حالات. شاهد حالة في واتساب أولًا ثم ارجع هنا.</string>
+    <string name="wa_wrong_folder">لم نجد مجلد الحالات داخل المجلد المختار. اختر المجلد الصحيح وحاول مرة أخرى.</string>
+    <string name="wa_images">صور</string>
+    <string name="wa_videos">فيديو</string>
+    <string name="save">حفظ</string>
+    <string name="saved">تم الحفظ</string>
+    <string name="save_all">حفظ الكل</string>
+    <string name="save_failed">تعذّر الحفظ</string>
+    <string name="saved_n">تم حفظ %1$d</string>
+
+    <string name="notif_channel_progress">التنزيلات الجارية</string>
+    <string name="notif_channel_done">اكتمال التنزيل</string>
+    <string name="notif_running">جارٍ التنزيل…</string>
+    <string name="notif_running_n">جارٍ تنزيل %1$d ملفات</string>
+    <string name="notif_done">اكتمل التنزيل</string>
+</resources>

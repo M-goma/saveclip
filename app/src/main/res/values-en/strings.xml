@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SaveClip</string>
+
+    <string name="tab_download">Download</string>
+    <string name="tab_library">My downloads</string>
+    <string name="tab_status">WhatsApp status</string>
+
+    <string name="home_title">Download any video, easily</string>
+    <string name="home_sub">Paste a video link from YouTube, Facebook, LinkedIn and more</string>
+    <string name="hint_link">Paste the link here</string>
+    <string name="paste">Paste</string>
+    <string name="clear">Clear</string>
+    <string name="analyze">Analyze link</string>
+    <string name="analyzing">Analyzing…</string>
+    <string name="clipboard_found">Link found in clipboard</string>
+    <string name="use_it">Use it</string>
+    <string name="choose_quality">Choose quality</string>
+    <string name="q_best">Best quality</string>
+    <string name="q_audio">Audio only (MP3)</string>
+    <string name="download">Download</string>
+    <string name="started">Download started. Follow it in “My downloads”</string>
+    <string name="engine_loading">Preparing the engine for the first time, this can take a minute…</string>
+    <string name="engine_failed">Could not prepare the engine: %1$s</string>
+    <string name="engine_update">Update engine</string>
+    <string name="engine_updated">Engine updated</string>
+    <string name="engine_uptodate">Engine is already up to date</string>
+    <string name="engine_update_failed">Update failed. Check your connection</string>
+    <string name="legal_note">Only download content you own or are allowed to download, and follow each site’s terms.</string>
+
+    <string name="err_private">This video is private or requires sign-in, so it can’t be downloaded.</string>
+    <string name="err_unsupported">This link isn’t supported or has no video.</string>
+    <string name="err_network">Couldn’t connect. Check your internet and try again.</string>
+    <string name="err_blocked">The site refused the request for now. Try “Update engine” from the menu, then retry.</string>
+    <string name="err_unknown">Analysis failed: %1$s</string>
+
+    <string name="status_queued">Queued</string>
+    <string name="status_running">Downloading</string>
+    <string name="status_merging">Processing</string>
+    <string name="status_done">Done</string>
+    <string name="status_failed">Failed</string>
+    <string name="status_canceled">Canceled</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="open">Open</string>
+    <string name="share">Share</string>
+    <string name="delete">Remove from list</string>
+    <string name="library_empty">No downloads yet</string>
+    <string name="cannot_open">No app can open this file</string>
+
+    <string name="wa_intro">Allow the app to read the WhatsApp status folder, then save what you like. A status shows up here after you have viewed it in WhatsApp.</string>
+    <string name="wa_howto">On the next screen tap “Use this folder”, then “Allow”.</string>
+    <string name="wa_connect_wa">Connect WhatsApp</string>
+    <string name="wa_connect_biz">Connect WhatsApp Business</string>
+    <string name="wa_disconnect">Disconnect</string>
+    <string name="wa_refresh">Refresh</string>
+    <string name="wa_empty">No statuses found. View a status in WhatsApp first, then come back.</string>
+    <string name="wa_wrong_folder">The status folder wasn’t found inside the chosen folder. Pick the right one and try again.</string>
+    <string name="wa_images">Photos</string>
+    <string name="wa_videos">Videos</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="save_all">Save all</string>
+    <string name="save_failed">Couldn’t save</string>
+    <string name="saved_n">Saved %1$d</string>
+
+    <string name="notif_channel_progress">Ongoing downloads</string>
+    <string name="notif_channel_done">Download complete</string>
+    <string name="notif_running">Downloading…</string>
+    <string name="notif_running_n">Downloading %1$d files</string>
+    <string name="notif_done">Download complete</string>
+</resources>
