@@ -69,4 +69,55 @@
     <string name="notif_running">جارٍ التنزيل…</string>
     <string name="notif_running_n">جارٍ تنزيل %1$d ملفات</string>
     <string name="notif_done">اكتمل التنزيل</string>
+
+    <string name="open_folder">فتح المجلد</string>
+    <string name="saved_in">يُحفظ في: %1$s</string>
+    <string name="downloads_folder_hint">الفيديو في Movies/SaveClip والصوت في Music/SaveClip</string>
+    <string name="cannot_open_folder">تعذّر فتح المجلد</string>
+    <string name="preview">معاينة</string>
+    <string name="close">إغلاق</string>
+    <string name="back">رجوع</string>
+    <string name="err_wifi_only">متوقف: الإعدادات تسمح بالتنزيل عبر Wi-Fi فقط</string>
+
+    <string name="mode_single">رابط واحد</string>
+    <string name="mode_batch">عدة روابط</string>
+    <string name="batch_hint">ألصق كل رابط في سطر</string>
+    <string name="batch_count">%1$d رابط</string>
+    <string name="batch_start">تنزيل الكل</string>
+    <string name="batch_none">لم نجد روابط صالحة</string>
+    <string name="batch_started">بدأ تنزيل %1$d رابط</string>
+
+    <string name="settings">الإعدادات</string>
+    <string name="set_downloads">التنزيل</string>
+    <string name="set_default_quality">الجودة الافتراضية</string>
+    <string name="set_wifi_only">التنزيل عبر Wi-Fi فقط</string>
+    <string name="set_wifi_only_desc">يمنع التنزيل عند استخدام بيانات الجوال</string>
+    <string name="set_appearance">المظهر</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="set_updates">التحديثات</string>
+    <string name="app_version">إصدار التطبيق %1$s</string>
+    <string name="engine_version">إصدار المحرّك %1$s</string>
+    <string name="check_app_update">البحث عن تحديث للتطبيق</string>
+
+    <string name="upd_available_title">يتوفر تحديث %1$s</string>
+    <string name="upd_available_body">حجم الملف %1$s. يُنزَّل داخل التطبيق ثم يُطلب منك تأكيد التثبيت.</string>
+    <string name="upd_download">تنزيل وتثبيت</string>
+    <string name="upd_later">لاحقًا</string>
+    <string name="upd_downloading">جارٍ تنزيل التحديث… %1$d%%</string>
+    <string name="upd_latest">أنت على آخر إصدار</string>
+    <string name="upd_unavailable">تعذّر البحث عن تحديث الآن</string>
+    <string name="upd_need_permission">اسمح للتطبيق بتثبيت التحديثات ثم اضغط «تنزيل وتثبيت» مرة أخرى</string>
+    <string name="upd_failed">فشل تنزيل التحديث</string>
+
+    <string name="ob_skip">تخطّي</string>
+    <string name="ob_next">التالي</string>
+    <string name="ob_start">ابدأ</string>
+    <string name="ob1_title">ألصق أي رابط</string>
+    <string name="ob1_body">انسخ رابط الفيديو والصقه هنا، أو شاركه مباشرة من يوتيوب أو فيسبوك أو لينكد إن إلى SaveClip.</string>
+    <string name="ob2_title">اختر الجودة</string>
+    <string name="ob2_body">اختر أي جودة متاحة أو صوتًا فقط بصيغة MP3، وتابع التنزيل في الخلفية مع إشعار.</string>
+    <string name="ob3_title">حالات واتساب</string>
+    <string name="ob3_body">اربط مجلد الحالات مرة واحدة، ثم عاين الصور والفيديو واحفظها بضغطة واحدة.</string>
 </resources>

@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
@@ -60,6 +61,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import coil.compose.AsyncImage
 import com.mgoma.saveclip.R
+import com.mgoma.saveclip.core.FolderOpener
 import com.mgoma.saveclip.core.MediaSaver
 import com.mgoma.saveclip.core.StatusFile
 import com.mgoma.saveclip.core.StatusRepo
@@ -150,7 +152,10 @@ private fun StatusGrid(
         files = if (tree == null) emptyList() else withContext(Dispatchers.IO) { runCatching { StatusRepo.list(ctx, tree) }.getOrNull() }
     }
 
+    var preview by remember { mutableStateOf<PreviewTarget?>(null) }
+
     Column(modifier.fillMaxSize()) {
+        preview?.let { PreviewDialog(it) { preview = null } }
         Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (connected.size > 1) {
                 FilterChip(kind == StatusRepo.KIND_WA, { onKind(StatusRepo.KIND_WA) }, { Text("WhatsApp") })
@@ -193,6 +198,23 @@ private fun StatusGrid(
                         Box(Modifier.weight(1f))
                         TextButton(onClick = onDisconnect) { Text(stringResource(R.string.wa_disconnect)) }
                     }
+                    val savePath = if (showVideos) "Movies/SaveClip/WhatsApp" else "Pictures/SaveClip/WhatsApp"
+                    Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            stringResource(R.string.saved_in, savePath),
+                            Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        TextButton(onClick = {
+                            if (!FolderOpener.open(ctx, savePath)) {
+                                Toast.makeText(ctx, ctx.getString(R.string.cannot_open_folder), Toast.LENGTH_SHORT).show()
+                            }
+                        }) {
+                            Icon(Icons.Default.FolderOpen, null, Modifier.size(18.dp))
+                            Text(" " + stringResource(R.string.open_folder))
+                        }
+                    }
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(3),
                         contentPadding = PaddingValues(12.dp),
@@ -201,7 +223,7 @@ private fun StatusGrid(
                     ) {
                         items(shown, key = { it.uri.toString() }) { f ->
                             StatusCell(f, f.key in savedKeys,
-                                onOpen = { openStatus(ctx, f) },
+                                onOpen = { preview = PreviewTarget(f.uri, f.mime) },
                                 onSave = {
                                     scope.launch {
                                         val ok = withContext(Dispatchers.IO) { saveStatus(ctx, f) }
@@ -254,11 +276,4 @@ private fun saveStatus(ctx: Context, f: StatusFile): Boolean = try {
     true
 } catch (e: Throwable) {
     false
-}
-
-private fun openStatus(ctx: Context, f: StatusFile) {
-    val i = Intent(Intent.ACTION_VIEW).setDataAndType(f.uri, f.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    try { ctx.startActivity(i) } catch (e: Exception) {
-        Toast.makeText(ctx, ctx.getString(R.string.cannot_open), Toast.LENGTH_SHORT).show()
-    }
 }

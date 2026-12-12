@@ -10,6 +10,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.mgoma.saveclip.core.AppSettings
 
 private val Indigo = Color(0xFF4F46E5)
 private val LightScheme = lightColorScheme(
@@ -27,7 +28,11 @@ private val DarkScheme = darkColorScheme(
 
 @Composable
 fun SaveClipTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
+    val dark = when (AppSettings.theme) {
+        AppSettings.THEME_LIGHT -> false
+        AppSettings.THEME_DARK -> true
+        else -> isSystemInDarkTheme()
+    }
     val ctx = LocalContext.current
     val scheme = when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->

@@ -22,8 +22,8 @@ android {
         applicationId = "com.mgoma.saveclip"
         minSdk = 29
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     splits {
@@ -61,7 +61,10 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     // yt-dlp / python / ffmpeg ship as native libs that must be extracted to disk.
     packaging {

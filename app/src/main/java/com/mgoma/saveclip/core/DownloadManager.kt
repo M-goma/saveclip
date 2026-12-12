@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -38,6 +39,8 @@ object DownloadManager {
     private val jobs = ConcurrentHashMap<String, Job>()
     private val _items = MutableStateFlow<List<DownloadItem>>(emptyList())
     val items: StateFlow<List<DownloadItem>> = _items.asStateFlow()
+
+    const val WIFI_ONLY = "wifi_only"
 
     private val historyFile get() = File(app.filesDir, "history.json")
     private val speedRegex = Regex("""at\s+([\d.,]+\s?\S*/s)""")
@@ -94,6 +97,12 @@ object DownloadManager {
         slots.withPermit {
             val item = get(id) ?: return
             if (item.status == DownloadStatus.CANCELED) return
+            if (AppSettings.wifiOnly && app.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered) {
+                change(id) { it.copy(status = DownloadStatus.FAILED, error = WIFI_ONLY) }
+                jobs.remove(id)
+                persist()
+                return
+            }
             change(id) { it.copy(status = DownloadStatus.RUNNING, progress = 0f, error = null) }
             val dir = File(app.getExternalFilesDir(null) ?: app.filesDir, "tmp/$id").apply { deleteRecursively(); mkdirs() }
             try {
@@ -112,7 +121,13 @@ object DownloadManager {
                     ?.maxByOrNull { it.length() }
                     ?: error("No output file produced")
                 val uri = MediaSaver.saveFile(app, out)
-                change(id) { it.copy(status = DownloadStatus.DONE, progress = 100f, fileUri = uri.toString(), processing = false, speed = null) }
+                change(id) {
+                    it.copy(
+                        status = DownloadStatus.DONE, progress = 100f, fileUri = uri.toString(), processing = false, speed = null,
+                        // Batch items start with the link as their title; use the real file name once known.
+                        title = if (it.title == it.url) out.nameWithoutExtension else it.title
+                    )
+                }
                 notifyDone(get(id) ?: item, uri, MediaSaver.mimeFor(out.name))
             } catch (e: CancellationException) {
                 change(id) { it.copy(status = DownloadStatus.CANCELED) }

@@ -14,11 +14,18 @@ object LinkUtils {
     private val urlRegex = Regex("""https?://[^\s<>"']+""", RegexOption.IGNORE_CASE)
     private val hostRegex = Regex("""^https?://(?:[^/@]*@)?([^/:?#]+)""", RegexOption.IGNORE_CASE)
 
+    private fun clean(url: String) = url.trimEnd('.', ',', ')', ']', '!', '?', ';', '،')
+
     /** Finds the first http(s) link inside shared/pasted text. */
     fun extractUrl(text: String?): String? {
         if (text.isNullOrBlank()) return null
-        val found = urlRegex.find(text)?.value ?: return null
-        return found.trimEnd('.', ',', ')', ']', '!', '?', ';', '،')
+        return urlRegex.find(text)?.value?.let(::clean)
+    }
+
+    /** Every distinct http(s) link in the text, in order (used for batch downloads). */
+    fun extractUrls(text: String?): List<String> {
+        if (text.isNullOrBlank()) return emptyList()
+        return urlRegex.findAll(text).map { clean(it.value) }.distinct().toList()
     }
 
     fun hostOf(url: String): String? =

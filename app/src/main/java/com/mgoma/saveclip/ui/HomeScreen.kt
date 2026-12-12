@@ -29,7 +29,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -84,7 +88,7 @@ fun formatDuration(sec: Int): String {
     return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(vm: MainViewModel, onDownload: () -> Unit, modifier: Modifier = Modifier) {
     val clipboard = LocalClipboardManager.current
@@ -128,6 +132,20 @@ fun HomeScreen(vm: MainViewModel, onDownload: () -> Unit, modifier: Modifier = M
             Text(stringResource(R.string.engine_failed, it.message), color = MaterialTheme.colorScheme.error)
         }
 
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            SegmentedButton(
+                selected = !vm.batchMode, onClick = { vm.batchMode = false },
+                shape = SegmentedButtonDefaults.itemShape(0, 2)
+            ) { Text(stringResource(R.string.mode_single)) }
+            SegmentedButton(
+                selected = vm.batchMode, onClick = { vm.batchMode = true },
+                shape = SegmentedButtonDefaults.itemShape(1, 2)
+            ) { Text(stringResource(R.string.mode_batch)) }
+        }
+
+        if (vm.batchMode) {
+        BatchCard(vm, onDownload)
+        } else {
         OutlinedTextField(
             value = vm.url,
             onValueChange = vm::onUrlChange,
@@ -189,6 +207,7 @@ fun HomeScreen(vm: MainViewModel, onDownload: () -> Unit, modifier: Modifier = M
             is AnalyzeState.Error -> ErrorCard(s)
             is AnalyzeState.Ready -> ResultCard(vm, s, onDownload)
             else -> Unit
+        }
         }
 
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
@@ -276,6 +295,64 @@ private fun ResultCard(vm: MainViewModel, s: AnalyzeState.Ready, onDownload: () 
                     Spacer(Modifier.size(8.dp))
                     Text(stringResource(R.string.download) + " · " + qualityLabel(vm.selected.id))
                 }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BatchCard(vm: MainViewModel, onDownload: () -> Unit) {
+    val ctx = LocalContext.current
+    val clipboard = LocalClipboardManager.current
+    val count = LinkUtils.extractUrls(vm.batchText).size
+    Card(shape = RoundedCornerShape(20.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedTextField(
+                value = vm.batchText,
+                onValueChange = { vm.batchText = it },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 5,
+                maxLines = 10,
+                placeholder = { Text(stringResource(R.string.batch_hint)) },
+                shape = RoundedCornerShape(16.dp),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = {
+                    val t = clipboard.getText()?.text
+                    if (!t.isNullOrBlank()) vm.batchText = if (vm.batchText.isBlank()) t else vm.batchText.trimEnd() + "\n" + t
+                }) {
+                    Icon(Icons.Default.ContentPaste, null, Modifier.size(18.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text(stringResource(R.string.paste))
+                }
+                Spacer(Modifier.weight(1f))
+                Text(stringResource(R.string.batch_count, count), style = MaterialTheme.typography.labelLarge)
+            }
+            Text(stringResource(R.string.choose_quality), style = MaterialTheme.typography.labelLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("best", "h1080", "h720", "h480", "audio").forEach { id ->
+                    FilterChip(selected = vm.batchQuality == id, onClick = { vm.batchQuality = id }, label = { Text(qualityLabel(id)) })
+                }
+            }
+            Button(
+                enabled = count > 0,
+                onClick = {
+                    onDownload()
+                    val n = vm.downloadBatch()
+                    Toast.makeText(
+                        ctx,
+                        ctx.getString(if (n > 0) R.string.batch_started else R.string.batch_none, n),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                },
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Icon(Icons.Default.Download, null)
+                Spacer(Modifier.size(8.dp))
+                Text(stringResource(R.string.batch_start) + if (count > 0) " · $count" else "")
             }
         }
     }

@@ -69,4 +69,55 @@
     <string name="notif_running">Downloading…</string>
     <string name="notif_running_n">Downloading %1$d files</string>
     <string name="notif_done">Download complete</string>
+
+    <string name="open_folder">Open folder</string>
+    <string name="saved_in">Saved to: %1$s</string>
+    <string name="downloads_folder_hint">Videos in Movies/SaveClip, audio in Music/SaveClip</string>
+    <string name="cannot_open_folder">Couldn’t open the folder</string>
+    <string name="preview">Preview</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="err_wifi_only">Paused: settings allow downloads on Wi-Fi only</string>
+
+    <string name="mode_single">One link</string>
+    <string name="mode_batch">Many links</string>
+    <string name="batch_hint">Paste one link per line</string>
+    <string name="batch_count">%1$d links</string>
+    <string name="batch_start">Download all</string>
+    <string name="batch_none">No valid links found</string>
+    <string name="batch_started">Started %1$d downloads</string>
+
+    <string name="settings">Settings</string>
+    <string name="set_downloads">Downloads</string>
+    <string name="set_default_quality">Default quality</string>
+    <string name="set_wifi_only">Wi-Fi only</string>
+    <string name="set_wifi_only_desc">Don’t download on mobile data</string>
+    <string name="set_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="set_updates">Updates</string>
+    <string name="app_version">App version %1$s</string>
+    <string name="engine_version">Engine version %1$s</string>
+    <string name="check_app_update">Check for app update</string>
+
+    <string name="upd_available_title">Update %1$s available</string>
+    <string name="upd_available_body">File size %1$s. It downloads inside the app, then you confirm the install.</string>
+    <string name="upd_download">Download and install</string>
+    <string name="upd_later">Later</string>
+    <string name="upd_downloading">Downloading update… %1$d%%</string>
+    <string name="upd_latest">You are on the latest version</string>
+    <string name="upd_unavailable">Couldn’t check for updates right now</string>
+    <string name="upd_need_permission">Allow the app to install updates, then tap “Download and install” again</string>
+    <string name="upd_failed">Update download failed</string>
+
+    <string name="ob_skip">Skip</string>
+    <string name="ob_next">Next</string>
+    <string name="ob_start">Start</string>
+    <string name="ob1_title">Paste any link</string>
+    <string name="ob1_body">Copy a video link and paste it here, or share it straight from YouTube, Facebook or LinkedIn to SaveClip.</string>
+    <string name="ob2_title">Pick the quality</string>
+    <string name="ob2_body">Choose any available quality or audio-only MP3, and follow the download in the background with a notification.</string>
+    <string name="ob3_title">WhatsApp statuses</string>
+    <string name="ob3_body">Connect the status folder once, then preview photos and videos and save them with one tap.</string>
 </resources>

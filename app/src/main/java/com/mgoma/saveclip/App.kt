@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.decode.VideoFrameDecoder
+import com.mgoma.saveclip.core.AppSettings
 import com.mgoma.saveclip.core.DownloadManager
 import com.mgoma.saveclip.core.Engine
 import kotlinx.coroutines.CoroutineScope
@@ -19,6 +20,7 @@ class App : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         createChannels()
+        AppSettings.init(this)
         DownloadManager.init(this)
         appScope.launch {
             Engine.start(this@App)
