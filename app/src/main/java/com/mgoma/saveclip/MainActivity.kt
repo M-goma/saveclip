@@ -109,7 +109,7 @@ private fun AppRoot(vm: MainViewModel) {
             onDismissRequest = vm::dismissUpdate,
             title = { Text(stringResource(R.string.upd_available_title, u.info.version)) },
             text = {
-                Text(stringResource(R.string.upd_available_body, android.text.format.Formatter.formatShortFileSize(ctx, u.info.sizeBytes)))
+                Text(stringResource(R.string.upd_available_body, android.text.format.Formatter.formatShortFileSize(ctx, u.info.sizeBytes), BuildConfig.VERSION_NAME))
             },
             confirmButton = { TextButton(onClick = vm::startUpdate) { Text(stringResource(R.string.upd_download)) } },
             dismissButton = { TextButton(onClick = vm::dismissUpdate) { Text(stringResource(R.string.upd_later)) } }

@@ -102,7 +102,7 @@
     <string name="check_app_update">Check for app update</string>
 
     <string name="upd_available_title">Update %1$s available</string>
-    <string name="upd_available_body">File size %1$s. It downloads inside the app, then you confirm the install.</string>
+    <string name="upd_available_body">Your current version: %2$s. File size %1$s. It downloads inside the app, then you confirm the install.</string>
     <string name="upd_download">Download and install</string>
     <string name="upd_later">Later</string>
     <string name="upd_downloading">Downloading update… %1$d%%</string>
