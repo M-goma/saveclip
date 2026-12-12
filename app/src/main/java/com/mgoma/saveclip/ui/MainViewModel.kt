@@ -42,6 +42,7 @@ sealed interface UpdateUi {
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     var tab by mutableIntStateOf(0)
     var showSettings by mutableStateOf(false)
+    var showAbout by mutableStateOf(false)
 
     var url by mutableStateOf("")
         private set

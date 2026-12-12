@@ -120,4 +120,12 @@
     <string name="ob2_body">Choose any available quality or audio-only MP3, and follow the download in the background with a notification.</string>
     <string name="ob3_title">WhatsApp statuses</string>
     <string name="ob3_body">Connect the status folder once, then preview photos and videos and save them with one tap.</string>
+    <string name="about_open">About the app and developer</string>
+    <string name="about_title">About</string>
+    <string name="about_tagline">Download videos and WhatsApp statuses easily. Your files stay on your device.</string>
+    <string name="dev_label">Developer</string>
+    <string name="dev_pitch">Have an app idea? Need software for your company or project?\nGet in touch and let\'s build it together.</string>
+    <string name="dev_whatsapp">WhatsApp</string>
+    <string name="dev_call">Call</string>
+    <string name="dev_cannot_open">Couldn\'t open the app</string>
 </resources>

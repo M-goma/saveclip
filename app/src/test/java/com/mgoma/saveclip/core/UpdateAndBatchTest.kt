@@ -68,3 +68,14 @@ class AppUpdaterTest {
         assertNull(AppUpdater.parseRelease(release, listOf("x86_64")))
     }
 }
+
+class DeveloperInfoTest {
+    @Test fun whatsappLinkUsesInternationalEgyptFormat() {
+        assertEquals("201284133000", DeveloperInfo.whatsappDigits())
+        assertEquals("https://wa.me/201284133000", DeveloperInfo.whatsappUrl())
+    }
+
+    @Test fun dialUriUsesLocalNumber() {
+        assertEquals("tel:01284133000", DeveloperInfo.dialUri())
+    }
+}

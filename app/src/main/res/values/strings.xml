@@ -120,4 +120,12 @@
     <string name="ob2_body">اختر أي جودة متاحة أو صوتًا فقط بصيغة MP3، وتابع التنزيل في الخلفية مع إشعار.</string>
     <string name="ob3_title">حالات واتساب</string>
     <string name="ob3_body">اربط مجلد الحالات مرة واحدة، ثم عاين الصور والفيديو واحفظها بضغطة واحدة.</string>
+    <string name="about_open">حول التطبيق والمطوّر</string>
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_tagline">حمّل فيديوهاتك وحالات واتساب بسهولة، والملفات تبقى على جهازك.</string>
+    <string name="dev_label">المطوّر</string>
+    <string name="dev_pitch">عندك فكرة تطبيق؟ تحب تعمل برنامج لشركتك أو مشروعك؟\nكلّمني وننفّذها معًا</string>
+    <string name="dev_whatsapp">واتساب</string>
+    <string name="dev_call">اتصال</string>
+    <string name="dev_cannot_open">تعذّر فتح التطبيق المطلوب</string>
 </resources>

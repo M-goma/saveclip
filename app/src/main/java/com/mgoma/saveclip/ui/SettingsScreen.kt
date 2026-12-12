@@ -126,6 +126,10 @@ fun SettingsScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
             ) { Text(stringResource(R.string.engine_update)) }
         }
 
+        OutlinedButton(onClick = { vm.showAbout = true }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.about_open))
+        }
+
         Text(
             stringResource(R.string.legal_note),
             style = MaterialTheme.typography.bodySmall,

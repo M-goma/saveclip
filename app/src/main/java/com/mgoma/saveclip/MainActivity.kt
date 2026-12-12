@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.mgoma.saveclip.core.AppSettings
 import com.mgoma.saveclip.core.AppUpdater
+import com.mgoma.saveclip.ui.AboutScreen
 import com.mgoma.saveclip.ui.HomeScreen
 import com.mgoma.saveclip.ui.LibraryScreen
 import com.mgoma.saveclip.ui.MainViewModel
@@ -100,7 +101,8 @@ private fun AppRoot(vm: MainViewModel) {
         vm.consumeInstall()
     }
 
-    BackHandler(enabled = vm.showSettings) { vm.showSettings = false }
+    val inSub = vm.showSettings || vm.showAbout
+    BackHandler(enabled = inSub) { if (vm.showAbout) vm.showAbout = false else vm.showSettings = false }
 
     when (val u = vm.update) {
         is UpdateUi.Available -> AlertDialog(
@@ -124,16 +126,16 @@ private fun AppRoot(vm: MainViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(if (vm.showSettings) R.string.settings else R.string.app_name)) },
+                title = { Text(stringResource(when { vm.showAbout -> R.string.about_title; vm.showSettings -> R.string.settings; else -> R.string.app_name })) },
                 navigationIcon = {
-                    if (vm.showSettings) {
-                        IconButton(onClick = { vm.showSettings = false }) {
+                    if (inSub) {
+                        IconButton(onClick = { if (vm.showAbout) vm.showAbout = false else vm.showSettings = false }) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
                         }
                     }
                 },
                 actions = {
-                    if (!vm.showSettings) {
+                    if (!inSub) {
                         IconButton(onClick = { vm.showSettings = true }) {
                             Icon(Icons.Default.Settings, stringResource(R.string.settings))
                         }
@@ -142,7 +144,7 @@ private fun AppRoot(vm: MainViewModel) {
             )
         },
         bottomBar = {
-            if (!vm.showSettings) {
+            if (!inSub) {
                 NavigationBar {
                     NavigationBarItem(vm.tab == 0, { vm.tab = 0 }, { Icon(Icons.Default.Download, null) }, label = { Text(stringResource(R.string.tab_download)) })
                     NavigationBarItem(vm.tab == 1, { vm.tab = 1 }, { Icon(Icons.Default.VideoLibrary, null) }, label = { Text(stringResource(R.string.tab_library)) })
@@ -153,6 +155,7 @@ private fun AppRoot(vm: MainViewModel) {
     ) { pad ->
         val m = Modifier.padding(pad)
         when {
+            vm.showAbout -> AboutScreen(vm, m)
             vm.showSettings -> SettingsScreen(vm, m)
             vm.tab == 0 -> HomeScreen(vm, onDownload = askNotifications, modifier = m)
             vm.tab == 1 -> LibraryScreen(m)
