@@ -79,3 +79,17 @@ class DeveloperInfoTest {
         assertEquals("tel:01284133000", DeveloperInfo.dialUri())
     }
 }
+
+class ErrorMapperLoginTest {
+    @Test fun http401IsTreatedAsLoginRequired() {
+        assertEquals(ErrorKind.PRIVATE, ErrorMapper.classify("ERROR: [Instagram] x: Unable to download webpage: HTTP Error 401: Unauthorized"))
+    }
+
+    @Test fun emptyMediaResponseIsTreatedAsLoginRequired() {
+        assertEquals(ErrorKind.PRIVATE, ErrorMapper.classify("ERROR: [Instagram] x: Instagram sent an empty media response."))
+    }
+
+    @Test fun plainWebpageFailureStaysNetwork() {
+        assertEquals(ErrorKind.NETWORK, ErrorMapper.classify("ERROR: [Instagram] x: Unable to download webpage: <urlopen error timed out>"))
+    }
+}

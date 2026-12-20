@@ -8,7 +8,7 @@ object ErrorMapper {
         return when {
             "not a bot" in m || "429" in m || "too many requests" in m || "403" in m || "forbidden" in m -> ErrorKind.BLOCKED
             "login" in m || "log in" in m || "sign in" in m || "private" in m || "cookies" in m ||
-                "members-only" in m || "age-restricted" in m || "confirm your age" in m -> ErrorKind.PRIVATE
+                "members-only" in m || "http error 401" in m || "empty media response" in m || "age-restricted" in m || "confirm your age" in m -> ErrorKind.PRIVATE
             "unsupported url" in m || "no video formats" in m || "no video could be found" in m ||
                 "there is no video" in m -> ErrorKind.UNSUPPORTED
             "unable to download webpage" in m || "timed out" in m || "network is unreachable" in m ||
